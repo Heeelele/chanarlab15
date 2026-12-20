@@ -16,7 +16,7 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр бүхэл тооны үржвэр. */
+    /** Java int үржвэр. Хязгаар хэтэрвэл доод 32 битийг хадгална. */
     public int multiply(int a, int b) {
         return a * b;
     }

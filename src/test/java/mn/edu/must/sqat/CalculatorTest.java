@@ -55,6 +55,21 @@ class CalculatorTest {
     }
 
     @Test
+    void divideZeroNumerator() {
+        assertEquals(0, calc.divide(0, 5));
+    }
+
+    @Test
+    void dividePositiveTruncatesTowardZero() {
+        assertEquals(3, calc.divide(7, 2));
+    }
+
+    @Test
+    void divideNegativeDivisorTruncatesTowardZero() {
+        assertEquals(-3, calc.divide(7, -2));
+    }
+
+    @Test
     void divideNegativeTruncatesTowardZero() {
         assertEquals(-3, calc.divide(-7, 2));
     }
@@ -63,6 +78,8 @@ class CalculatorTest {
     void divideAroundZero() {
         assertEquals(-7, calc.divide(7, -1));
         assertEquals(7, calc.divide(7, 1));
+        assertEquals(7, calc.divide(-7, -1));
+        assertEquals(-7, calc.divide(-7, 1));
     }
 
     @Test
