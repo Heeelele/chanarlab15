@@ -87,4 +87,19 @@ class CalculatorTest {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> calc.divide(7, 0));
         assertEquals("0-д хуваах боломжгүй", error.getMessage());
     }
+
+    @Test
+    void percentOfFraction() {
+        assertEquals(100.0 / 3, calc.percentOf(1, 3), 1e-10);
+    }
+
+    @Test
+    void percentOfZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(10, 0));
+    }
+
+    @Test
+    void percentOfLargeNegativeValue() {
+        assertEquals(-100.0, calc.percentOf(-Integer.MAX_VALUE, Integer.MAX_VALUE));
+    }
 }
